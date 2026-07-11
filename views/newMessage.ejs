@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> | New Message</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="board">
+      <header class="board-header">
+        <span class="board-label">new entry</span>
+        <h1>Post a message</h1>
+      </header>
+
+      <form method="POST" action="/new" class="message-form">
+        <div class="field">
+          <label for="user">Name</label>
+          <input
+            type="text"
+            id="user"
+            name="user"
+            placeholder="anonymous"
+            required
+            maxlength="40"
+          />
+        </div>
+
+        <div class="field">
+          <label for="text">Message</label>
+          <textarea
+            id="text"
+            name="text"
+            rows="4"
+            placeholder="Say something..."
+            required
+            maxlength="500"
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit">Post</button>
+          <a href="/" class="button-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

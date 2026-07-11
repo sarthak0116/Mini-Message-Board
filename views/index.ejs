@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Home</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="board">
+        <header class="board-header">
+    <div class="board-header-text">
+        <span class="board-label">board</span>
+        <h1><%= title %></h1>
+    </div>
+
+    <button><a href="/new">New Message</a></button>
+</header>
+
+        <div class="messages">
+            <% locals.messages.forEach((element, i) => { %>
+                <div class="message">
+                    <div class="message-index"><%= String(i + 1).padStart(3, '0') %></div>
+                    <div class="message-body">
+                        <div class="message-meta">
+                            <span class="message-user"><%= element.user %></span>
+                            <span class="message-time"><%= element.added %></span>
+                        </div>
+                        <p class="message-text"><%= element.text %></p>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+</body>
+</html>
